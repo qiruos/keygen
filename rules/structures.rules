@@ -1,0 +1,6 @@
+# 结构型靓号
+repeat_groups=3
+block_repeat=2:3
+block_repeat=3:2
+unique_exact=5
+unique_exact=6

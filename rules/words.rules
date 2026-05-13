@@ -1,0 +1,14 @@
+# 常见短词与身份词
+prefix_any=duan,vip,svip,super,pro,max,app,web,pay,cat,dog
+
+# 常见尾巴
+suffix_any=duan,vip,svip,super,pro,max,app,web,pay,cat,dog,888,666,999,521,777,168,886,com,xyz,org
+
+contains_any=superstar,superman
+
+# 组合词
+contains_all=vip,88
+contains_all=pro,88
+contains_all=max,88
+contains_all=157,663
+

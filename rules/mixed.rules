@@ -1,0 +1,4 @@
+# 混合型策略，适合 -match any
+prefix_repeat=4
+suffix_repeat=4
+unique_max=6
