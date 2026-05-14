@@ -460,6 +460,29 @@ func TestLeaderboardKeepsTopLimit(t *testing.T) {
 	}
 }
 
+func TestLeaderboardTieBreaksByAddress(t *testing.T) {
+	board := &leaderboard{limit: 4}
+
+	add := func(address string, score int, filePath string) {
+		board.addResult(result{
+			address: address,
+			private: make([]byte, 64),
+			score:   scoreInfo{Value: score},
+		}, filePath)
+	}
+
+	add("bbb", 220, filepath.Join("out", "bbb.json"))
+	add("aaa", 220, "")
+	add("ccc", 220, filepath.Join("out", "ccc.json"))
+
+	if len(board.entries) != 3 {
+		t.Fatalf("leaderboard size = %d, want 3", len(board.entries))
+	}
+	if board.entries[0].Address != "aaa" || board.entries[1].Address != "bbb" || board.entries[2].Address != "ccc" {
+		t.Fatalf("unexpected tie order: %+v", board.entries)
+	}
+}
+
 func TestLeaderboardLoadAndSave(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "leaderboard.json")

@@ -26,6 +26,7 @@ import (
 
 const base58Alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 const leaderboardLimit = 1000
+const leaderboardSaveInterval = 5 * time.Second
 
 var base58Base = big.NewInt(58)
 var gradeOrder = []string{"SSS", "SS", "S", "A", "B", "C", "D", "E"}
@@ -203,7 +204,7 @@ func main() {
 	groupCounts := make(map[string]int)
 	gradeCounts := make(map[string]int)
 	savedGradeCounts := make(map[string]int)
-	leaderboardTicker := time.NewTicker(3 * time.Second)
+	leaderboardTicker := time.NewTicker(leaderboardSaveInterval)
 	defer leaderboardTicker.Stop()
 
 	for running := true; running; {
@@ -1424,14 +1425,11 @@ func (b *leaderboard) addResult(item result, filePath string) {
 }
 
 func (b *leaderboard) normalize() {
-	sort.Slice(b.entries, func(i int, j int) bool {
+	sort.SliceStable(b.entries, func(i int, j int) bool {
 		left := b.entries[i]
 		right := b.entries[j]
 		if left.Score != right.Score {
 			return left.Score > right.Score
-		}
-		if left.FilePath != right.FilePath {
-			return left.FilePath != ""
 		}
 		return left.Address < right.Address
 	})

@@ -46,7 +46,7 @@ output/
 - `output/c/<address>.meta.json`：评分、命中规则组、命中原因
 - `output/words/vip/<address>.json`：额外按命中词归档的一份 keypair
 - `output/words/88/<address>.meta.json`：对应的元数据副本
-- `output/leaderboard.json`：按分数排序的 Top 1000 榜单，只保存地址、分数、文件路径，启动时会加载，运行中每 3 秒自动写入一次，退出时会覆盖写回
+- `output/leaderboard.json`：按分数排序的 Top 1000 榜单，只保存地址、分数、文件路径，启动时会加载；同分时按地址字符串顺序排序，运行中每 5 秒自动写入一次，退出时会覆盖写回
 
 ## 默认规则组
 
